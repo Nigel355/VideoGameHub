@@ -1,0 +1,57 @@
+﻿@model VideoGameHub.Models.Videojuego
+
+@{
+    ViewData["Title"] = "Crear Videojuego";
+}
+
+<h2>Crear Videojuego</h2>
+
+<form asp-action="Create" method="post" enctype="multipart/form-data">
+
+    @Html.AntiForgeryToken()
+
+    <div class="mb-3">
+        <label asp-for="Titulo" class="form-label"></label>
+        <input asp-for="Titulo" class="form-control" />
+        <span asp-validation-for="Titulo" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Precio" class="form-label"></label>
+        <input asp-for="Precio" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Género</label>
+        <select asp-for="GeneroId"
+                asp-items="ViewBag.Generos"
+                class="form-select">
+            <option value="">Seleccione un género</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Plataforma</label>
+        <select asp-for="PlataformaId"
+                asp-items="ViewBag.Plataformas"
+                class="form-select">
+            <option value="">Seleccione una plataforma</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Imagen</label>
+        <input type="file"
+               name="imagenArchivo"
+               class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        Guardar
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Cancelar
+    </a>
+
+</form>

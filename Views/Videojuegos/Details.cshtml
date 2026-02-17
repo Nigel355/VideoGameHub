@@ -1,0 +1,102 @@
+﻿@model VideoGameHub.Models.Videojuego
+
+@{
+    ViewData["Title"] = "Detalle";
+}
+
+<h2>@Model.Titulo</h2>
+
+@if (TempData["Mensaje"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Mensaje"]
+    </div>
+}
+
+@if (Model.Imagen != null)
+{
+    <img src="@Url.Action("ObtenerImagen", "Videojuegos", new { id = Model.Id })"
+         class="img-thumbnail mb-3"
+         width="250" />
+}
+
+<p><strong>Género:</strong> @Model.Genero?.Nombre</p>
+<p><strong>Plataforma:</strong> @Model.Plataforma?.Nombre</p>
+<p><strong>Precio:</strong> @Model.Precio.ToString("C")</p>
+
+<hr />
+
+<h3>Comentarios</h3>
+
+@if (Model.Comentarios == null || Model.Comentarios.Count == 0)
+{
+    <p>No hay comentarios todavía.</p>
+}
+else
+{
+    @foreach (var c in Model.Comentarios)
+    {
+        <div class="card mb-2">
+            <div class="card-body">
+
+                <p>@c.TextoComentario</p>
+
+                <p>
+                    <strong>Valoración:</strong>
+
+                    @for (int i = 0; i < c.Valoracion; i++)
+                    {
+                        <span style="color:gold;">★</span>
+                    }
+                </p>
+
+                <p>
+                    <small>@c.Fecha.ToString("dd/MM/yyyy HH:mm")</small>
+                </p>
+
+            </div>
+        </div>
+    }
+}
+
+<hr />
+
+<h4>Agregar Comentario</h4>
+
+<form asp-controller="Comentarios"
+      asp-action="AgregarComentario"
+      method="post">
+
+    @Html.AntiForgeryToken()
+
+    <input type="hidden"
+           name="VideojuegoId"
+           value="@Model.Id" />
+
+    <div class="mb-3">
+        <label class="form-label">Comentario</label>
+        <textarea name="TextoComentario"
+                  class="form-control"
+                  required></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Valoración (1-5)</label>
+        <input type="number"
+               name="Valoracion"
+               min="1"
+               max="5"
+               class="form-control"
+               required />
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        Enviar Comentario
+    </button>
+</form>
+
+<br />
+
+<a asp-action="Index" class="btn btn-secondary">
+    Volver
+</a>

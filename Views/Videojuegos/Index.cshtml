@@ -1,0 +1,108 @@
+﻿@model IEnumerable<VideoGameHub.Models.Videojuego>
+
+@{
+    ViewData["Title"] = "Lista de Videojuegos";
+}
+
+<h2 class="mb-4">Lista de Videojuegos</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">
+        Nuevo Videojuego
+    </a>
+</p>
+
+<table class="table table-striped table-bordered align-middle">
+    <thead class="table-dark">
+        <tr>
+            <th>Imagen</th>
+            <th>Título</th>
+            <th>Género</th>
+            <th>Plataforma</th>
+            <th>Precio</th>
+            <th>Valoración</th>
+            <th>Comentarios</th>
+            <th style="width:200px;">Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            var totalComentarios = item.Comentarios?.Count ?? 0;
+            var promedio = totalComentarios > 0 
+                ? item.Comentarios.Average(c => c.Valoracion) 
+                : 0;
+
+            <tr>
+                <td>
+                    @if (item.Imagen != null && item.Imagen.Length > 0)
+                    {
+                        <img src="@Url.Action("ObtenerImagen", "Videojuegos", new { id = item.Id })"
+                             class="img-thumbnail"
+                             style="width:100px; height:100px; object-fit:cover;" />
+                    }
+                    else
+                    {
+                        <span class="text-muted">Sin imagen</span>
+                    }
+                </td>
+
+                <td>@item.Titulo</td>
+                <td>@item.Genero?.Nombre</td>
+                <td>@item.Plataforma?.Nombre</td>
+                <td>@item.Precio.ToString("C")</td>
+
+                <td>
+                    @if (totalComentarios > 0)
+                    {
+                        @for (int i = 0; i < Math.Round(promedio); i++)
+                        {
+                            <span style="color:gold;">★</span>
+                        }
+                        <br />
+                        <small>(@promedio.ToString("0.0"))</small>
+                    }
+                    else
+                    {
+                        <span class="text-muted">Sin valorar</span>
+                    }
+                </td>
+
+                <td>
+                    @if (totalComentarios > 0)
+                    {
+                        <span class="badge bg-success">
+                            @totalComentarios comentario(s)
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">
+                            0 comentarios
+                        </span>
+                    }
+                </td>
+
+                <td>
+                    <a asp-action="Details"
+                       asp-route-id="@item.Id"
+                       class="btn btn-info btn-sm">
+                        Detalle
+                    </a>
+
+                    <a asp-action="Edit"
+                       asp-route-id="@item.Id"
+                       class="btn btn-warning btn-sm">
+                        Editar
+                    </a>
+
+                    <a asp-action="Delete"
+                       asp-route-id="@item.Id"
+                       class="btn btn-danger btn-sm">
+                        Eliminar
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

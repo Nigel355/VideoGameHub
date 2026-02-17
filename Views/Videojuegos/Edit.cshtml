@@ -1,0 +1,44 @@
+﻿@model VideoGameHub.Models.Videojuego
+
+@{
+    ViewData["Title"] = "Editar Videojuego";
+}
+
+<h2 class="mb-4">Editar Videojuego</h2>
+
+<form asp-action="Edit" method="post" enctype="multipart/form-data">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="mb-3">
+        <label asp-for="Titulo" class="form-label"></label>
+        <input asp-for="Titulo" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="GeneroId" class="form-label">Género</label>
+        <select asp-for="GeneroId" class="form-control" asp-items="ViewBag.Generos"></select>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="PlataformaId" class="form-label">Plataforma</label>
+        <select asp-for="PlataformaId" class="form-control" asp-items="ViewBag.Plataformas"></select>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Precio" class="form-label"></label>
+        <input asp-for="Precio" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Cambiar Imagen</label>
+        <input type="file" name="imagenArchivo" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        Guardar Cambios
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Volver
+    </a>
+</form>

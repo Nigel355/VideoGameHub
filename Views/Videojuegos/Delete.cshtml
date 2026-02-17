@@ -1,0 +1,30 @@
+﻿@model VideoGameHub.Models.Videojuego
+
+@{
+    ViewData["Title"] = "Eliminar Videojuego";
+}
+
+<h2 class="mb-4 text-danger">Eliminar Videojuego</h2>
+
+<div class="alert alert-warning">
+    ¿Estás seguro que deseas eliminar este videojuego?
+</div>
+
+<div class="card p-3 mb-3">
+    <h4>@Model.Titulo</h4>
+    <p><strong>Género:</strong> @Model.Genero?.Nombre</p>
+    <p><strong>Plataforma:</strong> @Model.Plataforma?.Nombre</p>
+    <p><strong>Precio:</strong> @Model.Precio.ToString("C")</p>
+</div>
+
+<form asp-action="DeleteConfirmed" method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <button type="submit" class="btn btn-danger">
+        Confirmar Eliminación
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Cancelar
+    </a>
+</form>
